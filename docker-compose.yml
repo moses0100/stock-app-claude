@@ -1,0 +1,79 @@
+# StockApp — db + migrate (one-shot) + app
+#
+#   cp .env.example .env      # แล้วแก้ค่า POSTGRES_PASSWORD / BETTER_AUTH_SECRET
+#   docker compose up -d --build
+#   docker compose logs -f migrate app
+#
+# ลำดับ start: db (healthy) → migrate (migrate deploy + db seed แล้วจบ, exit 0) → app
+
+name: stock-app
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-stockuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?ต้องตั้ง POSTGRES_PASSWORD ใน .env}
+      POSTGRES_DB: ${POSTGRES_DB:-stockdb}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # เปิดให้เครื่อง host ต่อได้ (prisma studio / dev) — bind เฉพาะ 127.0.0.1
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    healthcheck:
+      # $$ = ให้ shell ใน container อ่าน env เอง (ไม่ให้ compose interpolate)
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - stock-network
+
+  migrate:
+    build:
+      context: .
+      target: migrator
+    image: stock-app-migrate:latest
+    restart: "no"
+    # seed.ts เป็น idempotent → รันซ้ำทุกครั้งที่ up ได้ปลอดภัย
+    command: ["sh", "-c", "prisma migrate deploy && prisma db seed"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stockuser}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-stockdb}?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - stock-network
+
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        # NEXT_PUBLIC_* ถูก inline ตอน build — เปลี่ยนค่าแล้วต้อง `up --build` ใหม่
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    image: stock-app:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stockuser}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-stockdb}?schema=public
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?ต้องตั้ง BETTER_AUTH_SECRET ใน .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - stock-network
+
+networks:
+  stock-network:
+    name: stock-network
+
+volumes:
+  postgres_data:
+    name: postgres_data

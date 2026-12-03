@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# ยกเลิก run เก่าของ branch/PR เดียวกันเมื่อมี commit ใหม่เข้ามา
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "9"
+
+jobs:
+  test:
+    name: Typecheck & Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: stockuser
+          POSTGRES_PASSWORD: stockpass
+          POSTGRES_DB: stockdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U stockuser -d stockdb"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # prisma.config.ts โหลด DATABASE_URL ผ่าน dotenv — CI ไม่มี .env จึงส่งผ่าน env ตรง ๆ
+      DATABASE_URL: postgresql://stockuser:stockpass@localhost:5432/stockdb?schema=public
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-in-production-000000
+      BETTER_AUTH_URL: http://localhost:3000
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      # postinstall รัน `prisma generate` → สร้าง src/generated/prisma ให้ typecheck/test ใช้
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ตรวจว่า migration ทั้งหมด apply บน Postgres จริงได้
+      - name: Apply migrations
+        run: pnpm prisma migrate deploy
+
+      - name: TypeScript type check
+        run: pnpm exec tsc --noEmit
+
+      - name: Run tests
+        run: pnpm test
+
+  build-and-push:
+    name: Build & Push Docker image
+    needs: test
+    # push เข้า main เท่านั้น (ไม่รันบน PR)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # metadata-action แปลงชื่อ repo เป็นตัวพิมพ์เล็กให้ (ghcr บังคับ lowercase)
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest
+            type=sha,format=short
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          target: runner
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL || 'http://localhost:3000' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

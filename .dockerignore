@@ -1,0 +1,36 @@
+# dependencies / build output — สร้างใหม่ใน container
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Prisma client — gen ใหม่ใน container
+src/generated
+
+# secrets — ห้ามเข้า image
+.env
+.env*
+!.env.example
+.mcp.json
+*.pem
+
+# ไม่ใช้ตอน build/run
+.git
+.claude
+.vscode
+__tests__
+vitest.config.ts
+vitest.setup.ts
+docs
+project-ui
+*.zip
+*.docx
+*.pdf
+README.md
+CLAUDE.md
+Dockerfile
+.dockerignore
+npm-debug.log*
+.pnpm-debug.log*
