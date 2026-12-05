@@ -1,0 +1,26 @@
+.git
+.github
+node_modules
+.next
+out
+coverage
+lib/generated
+
+# secrets — ห้ามเข้า image
+.env
+.env.*
+!.env.example
+
+# dev / tooling
+.claude
+.agents
+.windsurf
+.mcp.json
+skills-lock.json
+tests
+vitest.config.mts
+docs
+deploy
+*.md
+Dockerfile
+docker-compose*.yml

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>รายการสินค้า Genius Stock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter','Anuphan',system-ui,sans-serif;color:#112020;background:#f4f8f8}
+a{color:#01787b}a:hover{color:#005c5e}
+.gs-nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;color:#d4f6f7;text-decoration:none;font-size:15px;font-weight:500}
+.gs-nav:hover{background:#005c5e;color:#ffffff}
+.gs-nav.on{background:#005c5e;color:#ffffff;font-weight:600}
+.gs-input:focus,.gs-select:focus{outline:none;border-color:#01787b;box-shadow:0 0 0 3px rgba(51,154,157,0.30)}
+.gs-btn:hover{background:#005c5e}
+.gs-row:hover{background:#f4f8f8}
+.gs-icon-btn:hover{background:#eaf2f2}
+.gs-top{display:none}
+.gs-scrim,.gs-close{display:none}
+@media (max-width:1000px){
+.gs-top{display:flex !important;position:sticky;top:0;z-index:30}
+.gs-side{position:fixed;top:0;bottom:0;left:0;z-index:50;width:280px;max-width:86vw;overflow-y:auto;transform:translateX(-100%);transition:transform .2s ease}
+.gs-side.open{transform:none;box-shadow:0 16px 32px -8px rgba(6,20,21,0.4)}
+.gs-scrim.open{display:block;position:fixed;inset:0;z-index:40;background:rgba(6,20,21,0.5);border:0;padding:0}
+.gs-close{display:flex}
+}
+@media (max-width:640px){.gs-h1{font-size:24px !important}.gs-head-btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.gs-side{transition:none}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;font-family:'Inter','Anuphan',system-ui,sans-serif;background:#f4f8f8;color:#112020;line-height:1.65">
+
+<button class="gs-scrim {{scrimCls}}" type="button" aria-label="ปิดเมนู" onClick="{{closeMenu}}"></button>
+<aside class="gs-side {{sideCls}}" style="flex:0 0 264px;background:#004749;padding:20px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<button class="gs-close" type="button" aria-label="ปิดเมนู" onClick="{{closeMenu}}" style="align-self:flex-end;width:44px;height:44px;margin-bottom:-12px;border:0;border-radius:10px;background:#005c5e;color:#ffffff;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<div style="display:flex;align-items:center;gap:12px;padding:4px 8px">
+<svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="โลโก้ Genius Stock"><rect width="40" height="40" rx="11" fill="#ffffff"></rect><path d="M20 9.5 29.5 15v10L20 30.5 10.5 25V15z" fill="none" stroke="#01787b" stroke-width="1.8" stroke-linejoin="round"></path><path d="M10.8 15.2 20 20.5l9.2-5.3M20 20.5v9.7" fill="none" stroke="#01787b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="9.5" r="3" fill="#efa831"></circle></svg>
+<div style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:17px;font-weight:700;color:#ffffff">Genius Stock</span><span style="font-size:12px;color:#b4eaeb">ระบบคลังสินค้าและเบิกจ่าย</span></div>
+</div>
+<nav style="display:flex;flex-direction:column;gap:6px">
+<span style="padding:0 12px 4px;font-size:12px;font-weight:600;color:#8bd7d9">เมนูหลัก</span>
+<a class="gs-nav" href="Dashboard.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20V10"></path></svg>แดชบอร์ด</a>
+<a class="gs-nav on" href="Products.dc.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"></path><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"></path></svg><span style="flex:1">สินค้า</span><span style="min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#efa831;color:#112020;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">3</span></a>
+<a class="gs-nav" href="StockIn.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg>รับสินค้าเข้า</a>
+<a class="gs-nav" href="StockOut.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 20h14"></path></svg>เบิกจ่ายสินค้า</a>
+</nav>
+</aside>
+
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column">
+<div class="gs-top" style="align-items:center;justify-content:space-between;height:60px;padding:0 16px;background:#004749;color:#ffffff">
+<span style="font-size:17px;font-weight:700">Genius Stock</span>
+<button type="button" aria-label="เปิดเมนู" onClick="{{openMenu}}" style="width:44px;height:44px;border:0;border-radius:10px;background:#005c5e;color:#ffffff;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+</div>
+<main style="padding:32px clamp(16px,3vw,40px) 48px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 class="gs-h1" style="margin:0;font-size:30px;line-height:1.3;font-weight:700">รายการสินค้า</h1>
+<p style="margin:0;font-size:15px;color:#5b6b6c">จัดการข้อมูลสินค้าและดูยอดคงเหลือ</p>
+</div>
+<button class="gs-btn gs-head-btn" type="button" style="height:44px;padding:0 20px;border:0;border-radius:10px;background:#01787b;color:#ffffff;font:600 15px 'Inter','Anuphan',sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>เพิ่มสินค้า</button>
+</header>
+
+<section style="background:#ffffff;border:1px solid #dfe6e6;border-radius:14px;box-shadow:0 1px 2px rgba(17,32,32,0.08)">
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding:16px 20px;border-bottom:1px solid #eaf2f2">
+<div style="position:relative;display:flex;align-items:center;flex:2 1 260px">
+<span style="position:absolute;left:14px;color:#5b6b6c;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+<label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ค้นหาสินค้า</label>
+<input class="gs-input" id="q" type="search" placeholder="ค้นหาด้วย SKU หรือชื่อสินค้า" style="width:100%;height:44px;box-sizing:border-box;padding:0 14px 0 44px;border:1px solid #7f9090;border-radius:10px;background:#ffffff;font:400 15px 'Inter','Anuphan',sans-serif;color:#112020">
+</div>
+<div style="position:relative;display:flex;align-items:center;flex:1 1 180px">
+<label for="cat" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">หมวดหมู่</label>
+<select class="gs-select" id="cat" style="appearance:none;-webkit-appearance:none;width:100%;height:44px;box-sizing:border-box;padding:0 40px 0 14px;border:1px solid #7f9090;border-radius:10px;background:#ffffff;font:400 15px 'Inter','Anuphan',sans-serif;color:#112020"><option>ทุกหมวดหมู่</option><option>เครื่องดื่ม</option><option>เครื่องเขียน</option><option>อุปกรณ์สำนักงาน</option><option>สุขอนามัย</option></select>
+<span style="position:absolute;right:12px;color:#4e5e5f;pointer-events:none;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</div>
+<div style="position:relative;display:flex;align-items:center;flex:1 1 180px">
+<label for="st" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">สถานะ</label>
+<select class="gs-select" id="st" style="appearance:none;-webkit-appearance:none;width:100%;height:44px;box-sizing:border-box;padding:0 40px 0 14px;border:1px solid #7f9090;border-radius:10px;background:#ffffff;font:400 15px 'Inter','Anuphan',sans-serif;color:#112020"><option>ทุกสถานะ</option><option>ปกติ</option><option>ใกล้หมด</option><option>หมด</option></select>
+<span style="position:absolute;right:12px;color:#4e5e5f;pointer-events:none;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</div>
+</div>
+
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:900px;border-collapse:collapse;font-size:15px">
+<thead><tr style="text-align:left;font-size:13px;color:#4e5e5f;background:#f4f8f8">
+<th style="padding:12px 20px;font-weight:600">SKU</th><th style="padding:12px 12px;font-weight:600">ชื่อสินค้า</th><th style="padding:12px 12px;font-weight:600">หมวดหมู่</th><th style="padding:12px 12px;font-weight:600">หน่วย</th><th style="padding:12px 12px;font-weight:600;text-align:right">คงเหลือ</th><th style="padding:12px 12px;font-weight:600;text-align:right">ราคา/หน่วย</th><th style="padding:12px 12px;font-weight:600">สถานะ</th><th style="padding:12px 20px;font-weight:600;text-align:right">จัดการ</th>
+</tr></thead>
+<tbody>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1001</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">น้ำดื่ม 600ml</a></td><td style="padding:12px;color:#364646">เครื่องดื่ม</td><td style="padding:12px;color:#364646">ลัง</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">428</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿96.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#e8fbeb;color:#196632;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 3 3 5-6"></path></svg>ปกติ</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1001" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1001" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1002</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">กระดาษ A4 80 แกรม</a></td><td style="padding:12px;color:#364646">อุปกรณ์สำนักงาน</td><td style="padding:12px;color:#364646">รีม</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">120</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿105.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#e8fbeb;color:#196632;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 3 3 5-6"></path></svg>ปกติ</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1002" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1002" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1003</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">ปากกาลูกลื่น สีน้ำเงิน</a></td><td style="padding:12px;color:#364646">เครื่องเขียน</td><td style="padding:12px;color:#364646">กล่อง</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">6</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿78.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#ffeaca;color:#7a4b00;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"></path><path d="M12 10v4.5M12 17.5v.01"></path></svg>ใกล้หมด</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1003" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1003" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1004</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">หมึกพิมพ์ สีดำ</a></td><td style="padding:12px;color:#364646">อุปกรณ์สำนักงาน</td><td style="padding:12px;color:#364646">ตลับ</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">0</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿420.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#ffe2de;color:#9e141e;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 9 6 6M15 9l-6 6"></path></svg>หมด</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1004" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1004" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1005</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">แฟ้มสันกว้าง</a></td><td style="padding:12px;color:#364646">เครื่องเขียน</td><td style="padding:12px;color:#364646">อัน</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">35</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿38.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#e8fbeb;color:#196632;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 3 3 5-6"></path></svg>ปกติ</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1005" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1005" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1006</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">ถุงมือยาง</a></td><td style="padding:12px;color:#364646">สุขอนามัย</td><td style="padding:12px;color:#364646">กล่อง</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">8</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿145.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#ffeaca;color:#7a4b00;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"></path><path d="M12 10v4.5M12 17.5v.01"></path></svg>ใกล้หมด</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1006" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1006" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+<tr class="gs-row" style="border-top:1px solid #eaf2f2"><td style="padding:12px 20px;font-variant-numeric:tabular-nums;color:#4e5e5f">SKU-1007</td><td style="padding:12px"><a href="#" style="font-weight:600;text-decoration:none;color:#112020">สก๊อตเทป</a></td><td style="padding:12px;color:#364646">อุปกรณ์สำนักงาน</td><td style="padding:12px;color:#364646">ม้วน</td><td style="padding:12px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums">60</td><td style="padding:12px;text-align:right;font-variant-numeric:tabular-nums">฿22.00</td>
+<td style="padding:12px"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#e8fbeb;color:#196632;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 3 3 5-6"></path></svg>ปกติ</span></td>
+<td style="padding:8px 20px"><div style="display:flex;justify-content:flex-end;gap:4px"><button class="gs-icon-btn" type="button" aria-label="แก้ไข SKU-1007" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#364646;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"></path></svg></button><button class="gs-icon-btn" type="button" aria-label="ลบ SKU-1007" style="width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#be222a;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"></path></svg></button></div></td></tr>
+</tbody>
+</table>
+</div>
+<div style="padding:14px 20px;border-top:1px solid #eaf2f2;font-size:14px;color:#5b6b6c">แสดง 7 จาก 7 รายการ</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { menuOpen: false }; }
+  renderVals() {
+    const o = !!this.state.menuOpen;
+    return {
+      sideCls: o ? 'open' : '',
+      scrimCls: o ? 'open' : '',
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

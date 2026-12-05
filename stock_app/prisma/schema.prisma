@@ -1,0 +1,119 @@
+// StockApp — Prisma schema (ดู docs/spec.md หัวข้อ 2. Data Model)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  IN
+  OUT
+}
+
+model Product {
+  id           Int                @id @default(autoincrement())
+  sku          String             @unique
+  name         String
+  category     String
+  unit         String
+  /// ยอดคงเหลือ ≥ 0 — เปลี่ยนผ่าน Stock In/Out เท่านั้น (lib/stock-service.ts)
+  quantity     Int                @default(0)
+  /// จุดสั่งซื้อ / เกณฑ์ใกล้หมด
+  reorderPoint Int                @default(0)
+  /// ราคาต้นทุนต่อหน่วย (บาท)
+  price        Decimal            @default(0) @db.Decimal(12, 2)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  transactions StockTransaction[]
+
+  @@index([category])
+  @@index([name])
+}
+
+model StockTransaction {
+  id        Int             @id @default(autoincrement())
+  productId Int
+  /// ห้ามลบสินค้าที่มี transaction แล้ว
+  product   Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  type      TransactionType
+  /// จำนวน > 0
+  quantity  Int
+  /// Supplier / ผู้เบิก / แผนก / วัตถุประสงค์ / `VOID #id`
+  note      String?
+  createdAt DateTime        @default(now())
+
+  @@index([productId, createdAt(sort: Desc)])
+}
+
+// ── Better Auth (lib/auth.ts) ─────────────────────────────────────────────
+// id เป็น String เพราะ Better Auth สร้าง id เอง
+// role: ยังไม่ใช้แบ่งสิทธิ์ (roles/permissions อยู่นอกขอบเขต v1 ดู docs/spec.md)
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("user")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  /// Better Auth บันทึก ip/user-agent ทุกครั้งที่สร้าง session
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// hash ของรหัสผ่าน (providerId = "credential")
+  password              String?
+  /// ฟิลด์ OAuth — schema มาตรฐานของ Better Auth (ยังไม่ใช้ใน v1)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

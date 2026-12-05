@@ -1,0 +1,11 @@
+# generated / vendored
+lib/generated/
+components/ui/
+prisma/migrations/
+.next/
+node_modules/
+pnpm-lock.yaml
+.agents/
+.windsurf/
+.claude/skills/
+docs/
