@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เข้าสู่ระบบ Genius Stock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter','Anuphan',system-ui,sans-serif;color:#112020;background:#ffffff}
+a{color:#01787b}a:hover{color:#005c5e}
+.gs-input:focus{outline:none;border-color:#01787b;box-shadow:0 0 0 3px rgba(51,154,157,0.30)}
+.gs-btn:hover{background:#005c5e}
+.gs-btn:focus-visible,.gs-eye:focus-visible{outline:3px solid rgba(51,154,157,0.5);outline-offset:2px}
+.gs-mobile-logo{display:none}
+@media (max-width:1000px){.gs-panel{display:none !important}.gs-mobile-logo{display:flex !important}}
+@media (max-width:640px){.gs-h1{font-size:26px !important}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;font-family:'Inter','Anuphan',system-ui,sans-serif;background:#ffffff;color:#112020;line-height:1.65">
+
+<!-- BRAND PANEL -->
+<aside class="gs-panel" style="flex:1 1 0;min-width:0;position:relative;overflow:hidden;background:#004749;padding:48px 56px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:48px">
+<svg width="620" height="620" viewBox="0 0 200 200" fill="none" stroke="#005c5e" stroke-width="0.8" stroke-linejoin="round" aria-hidden="true" style="position:absolute;right:-140px;bottom:-150px"><path d="M100 20 170 60v80l-70 40-70-40V60z"></path><path d="M30 60l70 40 70-40M100 100v80"></path><path d="M100 50 140 73v46l-40 23-40-23V73z"></path><path d="M60 73l40 23 40-23M100 96v46"></path><path d="M100 80l16 9v19l-16 9-16-9V89z"></path></svg>
+<div style="position:relative;display:flex;align-items:center;gap:12px">
+<svg width="44" height="44" viewBox="0 0 40 40" role="img" aria-label="โลโก้ Genius Stock"><rect width="40" height="40" rx="11" fill="#ffffff"></rect><path d="M20 9.5 29.5 15v10L20 30.5 10.5 25V15z" fill="none" stroke="#01787b" stroke-width="1.8" stroke-linejoin="round"></path><path d="M10.8 15.2 20 20.5l9.2-5.3M20 20.5v9.7" fill="none" stroke="#01787b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="9.5" r="3" fill="#efa831"></circle></svg>
+<span style="font-size:24px;font-weight:700;color:#ffffff;letter-spacing:-0.01em">Genius Stock</span>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:32px;max-width:460px">
+<h2 style="margin:0;font-size:40px;line-height:1.3;font-weight:700;color:#ffffff;text-wrap:balance">คลังสินค้าที่ดูแลง่าย ทุกยอดตรงกับของจริง</h2>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px">
+<li style="display:flex;align-items:center;gap:14px;color:#d4f6f7;font-size:17px"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#005c5e;color:#8bd7d9;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path></svg></span>รับเข้าและเบิกจ่ายได้ในไม่กี่ขั้นตอน</li>
+<li style="display:flex;align-items:center;gap:14px;color:#d4f6f7;font-size:17px"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#005c5e;color:#8bd7d9;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.5 9.5 4.5-1.5 7.5-5 7.5-9.5V6z"></path><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></span>กันเบิกเกินให้อัตโนมัติ สต็อกไม่ติดลบ</li>
+<li style="display:flex;align-items:center;gap:14px;color:#d4f6f7;font-size:17px"><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#005c5e;color:#efa831;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"></path></svg></span>แจ้งเตือนเมื่อสินค้าใกล้หมด</li>
+</ul>
+</div>
+<span style="position:relative;font-size:14px;color:#b4eaeb">© Genius Stock</span>
+</aside>
+
+<!-- FORM -->
+<main style="flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:48px clamp(16px,5vw,64px);box-sizing:border-box">
+<div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:32px">
+<div class="gs-mobile-logo" style="align-items:center;gap:10px">
+<svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="โลโก้ Genius Stock"><rect width="40" height="40" rx="11" fill="#01787b"></rect><path d="M20 9.5 29.5 15v10L20 30.5 10.5 25V15z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"></path><path d="M10.8 15.2 20 20.5l9.2-5.3M20 20.5v9.7" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="9.5" r="3" fill="#efa831"></circle></svg>
+<span style="font-size:22px;font-weight:700"><span style="color:#112020">Genius</span> <span style="color:#01787b">Stock</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 class="gs-h1" style="margin:0;font-size:32px;line-height:1.3;font-weight:700">เข้าสู่ระบบ</h1>
+<p style="margin:0;font-size:16px;color:#5b6b6c">ยินดีต้อนรับกลับ เข้าสู่ระบบเพื่อจัดการคลังสินค้าของคุณ</p>
+</div>
+<form novalidate="" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="email" style="font-size:14px;font-weight:600">อีเมล</label>
+<div style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:14px;color:#5b6b6c;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 8 8 5 8-5"></path></svg></span>
+<input class="gs-input" id="email" type="email" autocomplete="email" placeholder="name@company.com" style="width:100%;height:48px;box-sizing:border-box;padding:0 14px 0 44px;border:1px solid #7f9090;border-radius:10px;background:#ffffff;font:400 16px 'Inter','Anuphan',sans-serif;color:#112020">
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<label for="password" style="font-size:14px;font-weight:600">รหัสผ่าน</label>
+<div style="position:relative;display:flex;align-items:center">
+<span style="position:absolute;left:14px;color:#5b6b6c;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v1.5"></path></svg></span>
+<input class="gs-input" id="password" type="{{pwType}}" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" style="width:100%;height:48px;box-sizing:border-box;padding:0 52px 0 44px;border:1px solid #7f9090;border-radius:10px;background:#ffffff;font:400 16px 'Inter','Anuphan',sans-serif;color:#112020">
+<button class="gs-eye" type="button" aria-label="{{pwLabel}}" onClick="{{togglePw}}" style="position:absolute;right:2px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#4e5e5f;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<sc-if value="{{showPw}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 4l16 16"></path></svg></sc-if>
+<sc-if value="{{hidePw}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+</button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<label for="remember" style="display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer"><input id="remember" type="checkbox" style="width:20px;height:20px;margin:0;accent-color:#01787b">จดจำฉันไว้ในระบบ</label>
+<a href="ForgotPassword.dc.html" style="font-size:15px;font-weight:600;text-decoration:none">ลืมรหัสผ่าน?</a>
+</div>
+<button class="gs-btn" type="button" style="height:52px;border:0;border-radius:12px;background:#01787b;color:#ffffff;font:600 16px 'Inter','Anuphan',sans-serif;cursor:pointer">เข้าสู่ระบบ</button>
+</form>
+<p style="margin:0;text-align:center;font-size:15px;color:#4e5e5f">ยังไม่มีบัญชี? <a href="Register.dc.html" style="font-weight:600;text-decoration:none">สมัครสมาชิก</a></p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { showPw: false };
+  }
+  renderVals() {
+    const showPw = !!this.state.showPw;
+    return {
+      showPw,
+      hidePw: !showPw,
+      pwType: showPw ? 'text' : 'password',
+      pwLabel: showPw ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน',
+      togglePw: () => this.setState({ showPw: !this.state.showPw })
+    };
+  }
+}
+</script>
+</body>
+</html>

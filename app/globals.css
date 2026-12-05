@@ -1,26 +1,180 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* Genius Stock design tokens — ดูรายละเอียดและเหตุผลใน DESIGN.md */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter), var(--font-anuphan), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-highlight: var(--highlight);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-teal-50: #e8fbfc;
+  --color-teal-100: #d4f6f7;
+  --color-teal-200: #b4eaeb;
+  --color-teal-300: #8bd7d9;
+  --color-teal-400: #60bcbf;
+  --color-teal-500: #339a9d;
+  --color-teal-600: #01787b;
+  --color-teal-700: #005c5e;
+  --color-teal-800: #004749;
+  --color-teal-900: #023537;
+  --color-teal-950: #002021;
+  --color-amber-500: #efa831;
+  /* เงาตาม DESIGN.md: sm = card, md = hover, lg = dialog/sheet */
+  --shadow-sm: 0 1px 2px rgb(17 32 32 / 0.08);
+  --shadow-md: 0 4px 12px -2px rgb(17 32 32 / 0.14);
+  --shadow-lg: 0 16px 32px -8px rgb(17 32 32 / 0.22);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #f4f8f8;
+  --foreground: #112020;
+  --card: #ffffff;
+  --card-foreground: #112020;
+  --popover: #ffffff;
+  --popover-foreground: #112020;
+  --primary: #01787b;
+  --primary-foreground: #ffffff;
+  --secondary: #d4f6f7;
+  --secondary-foreground: #004749;
+  --muted: #eaf2f2;
+  --muted-foreground: #5b6b6c;
+  --accent: #e8fbfc;
+  --accent-foreground: #004749;
+  --highlight: #efa831;
+  --destructive: #be222a;
+  --border: #dfe6e6;
+  --input: #7f9090;
+  --ring: #339a9d;
+  --success: #196632;
+  --success-soft: #e8fbeb;
+  --warning: #7a4b00;
+  --warning-soft: #ffeaca;
+  --danger-soft: #ffe2de;
+  --danger-text: #9e141e;
+  --info: #00579a;
+  --info-soft: #ebf7ff;
+  --chart-1: #01787b;
+  --chart-2: #efa831;
+  --chart-3: #339a9d;
+  --chart-4: #005c5e;
+  --chart-5: #a66d00;
+  --radius: 0.625rem;
+  --sidebar: #004749;
+  --sidebar-foreground: #d4f6f7;
+  --sidebar-primary: #efa831;
+  --sidebar-primary-foreground: #112020;
+  --sidebar-accent: #005c5e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #005c5e;
+  --sidebar-ring: #60bcbf;
+}
+
+/* ยังไม่ได้ออกแบบ dark mode — ค่าด้านล่างเป็นค่าเริ่มต้นให้ shadcn ไม่พัง */
+.dark {
+  --background: #061415;
+  --foreground: #eaf2f2;
+  --card: #112020;
+  --card-foreground: #eaf2f2;
+  --popover: #112020;
+  --popover-foreground: #eaf2f2;
+  --primary: #339a9d;
+  --primary-foreground: #061415;
+  --secondary: #223131;
+  --secondary-foreground: #eaf2f2;
+  --muted: #223131;
+  --muted-foreground: #97a9a9;
+  --accent: #223131;
+  --accent-foreground: #eaf2f2;
+  --highlight: #efa831;
+  --destructive: #e5645f;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 25%);
+  --ring: #339a9d;
+  --success: #7fd69a;
+  --success-soft: #0f2a1a;
+  --warning: #ffcc79;
+  --warning-soft: #2c1f08;
+  --danger-soft: #3a1513;
+  --danger-text: #ffb4ae;
+  --info: #8cc8ff;
+  --info-soft: #0d2234;
+  --chart-1: #339a9d;
+  --chart-2: #efa831;
+  --chart-3: #60bcbf;
+  --chart-4: #8bd7d9;
+  --chart-5: #ffcc79;
+  --sidebar: #002021;
+  --sidebar-foreground: #d4f6f7;
+  --sidebar-primary: #efa831;
+  --sidebar-primary-foreground: #112020;
+  --sidebar-accent: #004749;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #60bcbf;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.65;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* ตัวเลขในตารางและยอดเงินให้ความกว้างเท่ากัน */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }

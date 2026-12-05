@@ -1,0 +1,67 @@
+# Dev:   docker compose up -d db          (ใช้แค่ PostgreSQL แล้วรัน pnpm dev บนเครื่อง)
+# Full:  docker compose up -d --build     (app + db)
+name: stock-app
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-stockapp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stockapp_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-stock_app}
+    ports:
+      # 5433 บนเครื่อง เพื่อไม่ชนกับ PostgreSQL ที่ติดตั้งในเครื่องอยู่แล้ว (5432)
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # รัน migration ครั้งเดียวก่อน app start (prisma migrate deploy)
+  migrate:
+    build:
+      context: .
+      target: migrator
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stockapp}:${POSTGRES_PASSWORD:-stockapp_dev}@db:5432/${POSTGRES_DB:-stock_app}?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    profiles: ["app"]
+
+  app:
+    build:
+      context: .
+      target: runner
+    image: ${APP_IMAGE:-stock-app:local}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stockapp}:${POSTGRES_PASSWORD:-stockapp_dev}@db:5432/${POSTGRES_DB:-stock_app}?schema=public
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    profiles: ["app"]
+
+volumes:
+  pgdata:
